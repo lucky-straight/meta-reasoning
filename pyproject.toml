@@ -10,7 +10,7 @@ readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{name = "Tommaso Bredariol"}]
+authors = [{name = "tictacguy"}]
 keywords = ["llm", "reasoning", "cognitive-control", "meta-reasoning", "agents", "mcp"]
 classifiers = [
     "Development Status :: 3 - Alpha",
