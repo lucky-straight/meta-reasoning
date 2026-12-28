@@ -39,5 +39,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `Substrate` no longer crashes when the model returns JSON that is not an object, a trace given as a list, unknown move labels, or invalid numbers. Unknown moves are logged as warnings and the output falls back to a default trace. (#12)
 - `Substrate` no longer raises `TypeError` when a backend returns non-string content. (#18)
 
-[Unreleased]: https://github.com/tictacguy/MetaReasoning/compare/v0.0.6...HEAD
-[0.0.6]: https://github.com/tictacguy/MetaReasoning/compare/v0.0.5...v0.0.6
+[Unreleased]: https://github.com/lucky-straight/meta-reasoning/compare/v0.0.6...HEAD
+[0.0.6]: https://github.com/lucky-straight/meta-reasoning/compare/v0.0.5...v0.0.6

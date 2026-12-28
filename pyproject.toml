@@ -10,7 +10,7 @@ readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{name = "tictacguy"}]
+authors = [{name = "lucky-straight"}]
 keywords = ["llm", "reasoning", "cognitive-control", "meta-reasoning", "agents", "mcp"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -28,10 +28,10 @@ mcp = ["mcp>=2,<3"]
 dev = ["pytest>=7.0", "hypothesis>=6.0", "mypy>=1.0", "ruff>=0.4", "mcp>=2,<3"]
 
 [project.urls]
-Homepage = "https://tictacguy.github.io/MetaReasoning/"
-Repository = "https://github.com/tictacguy/MetaReasoning"
-Issues = "https://github.com/tictacguy/MetaReasoning/issues"
-Changelog = "https://github.com/tictacguy/MetaReasoning/blob/main/CHANGELOG.md"
+Homepage = "https://lucky-straight.github.io/meta-reasoning/"
+Repository = "https://github.com/lucky-straight/meta-reasoning"
+Issues = "https://github.com/lucky-straight/meta-reasoning/issues"
+Changelog = "https://github.com/lucky-straight/meta-reasoning/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["meta_reasoning*"]
