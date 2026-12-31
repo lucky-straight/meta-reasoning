@@ -6,19 +6,17 @@ Claude can plan multi-step executions, call tools sequentially,
 and reason over structured tool outputs.
 
 Usage:
-    from integrations.claude.tools import CLAUDE_TOOLS, execute_tool
+    from meta_reasoning.integrations.claude.tools import CLAUDE_TOOLS, execute_tool
     # Pass CLAUDE_TOOLS to Claude as tool definitions
     # Call execute_tool(name, args) to handle tool_use blocks
 """
 
 from __future__ import annotations
 
-import os
-import sys
 from typing import Any
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import (
+from ..core import (
+    ToolFn,
     tool_analyze_metrics,
     tool_assess_hallucination,
     tool_fingerprint,
@@ -280,7 +278,7 @@ CLAUDE_TOOLS.append({
     }
 })
 
-_DISPATCH = {
+_DISPATCH: dict[str, ToolFn] = {
     "run_cognitive_loop": tool_run_cognitive_loop,
     "analyze_metrics": tool_analyze_metrics,
     "assess_hallucination": tool_assess_hallucination,

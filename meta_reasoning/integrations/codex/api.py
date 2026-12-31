@@ -6,19 +6,18 @@ Codex can generate correct tool calls by reading these type definitions.
 No runtime magic. No reflection. Every contract is visible in the types.
 
 Usage:
-    from integrations.codex.api import MetaReasoningAPI
+    from meta_reasoning.integrations.codex.api import MetaReasoningAPI
     api = MetaReasoningAPI()
     result = api.run_cognitive_loop(RunCognitiveLoopInput(task="Your task"))
 """
 
 from __future__ import annotations
 
-import os
-import sys
 from typing import Any
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import (
+from pydantic import BaseModel, Field
+
+from ..core import (
     tool_analyze_metrics,
     tool_assess_hallucination,
     tool_fingerprint,
@@ -28,7 +27,6 @@ from core import (
     tool_run_cognitive_loop,
     tool_run_runtime,
 )
-from pydantic import BaseModel, Field
 
 # ---------------------------------------------------------------------------
 # Input types: what Codex sees when generating code

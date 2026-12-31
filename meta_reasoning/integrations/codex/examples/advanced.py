@@ -1,5 +1,5 @@
 """Advanced example: full cognitive evaluation pipeline."""
-from integrations.codex.api import (
+from meta_reasoning.integrations.codex.api import (
     AssessHallucinationInput,
     FingerprintInput,
     MetaReasoningAPI,

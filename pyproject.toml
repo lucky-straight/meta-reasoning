@@ -38,6 +38,8 @@ include = ["meta_reasoning*"]
 
 [tool.setuptools.package-data]
 meta_reasoning = ["py.typed"]
+"meta_reasoning.integrations.claude" = ["schemas/tools.json"]
+"meta_reasoning.integrations.openclaw" = ["capabilities.json"]
 
 [tool.ruff]
 line-length = 100

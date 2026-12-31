@@ -11,7 +11,7 @@ pip install meta-reasoning
 ## Files
 
 ```
-integrations/codex/
+meta_reasoning/integrations/codex/
 ├── api.py              # Typed API class + all Pydantic models
 ├── examples/
 │   ├── simple.py       # One-call example
@@ -23,7 +23,7 @@ integrations/codex/
 ## Quick Start
 
 ```python
-from integrations.codex.api import MetaReasoningAPI, AnalyzeMetricsInput
+from meta_reasoning.integrations.codex.api import MetaReasoningAPI, AnalyzeMetricsInput
 
 api = MetaReasoningAPI()
 result = api.analyze_metrics(AnalyzeMetricsInput(
@@ -52,7 +52,7 @@ print(result.premature_closure)  # 0.6267
 All inputs are validated at construction time via Pydantic:
 
 ```python
-from integrations.codex.api import RunCognitiveLoopInput
+from meta_reasoning.integrations.codex.api import RunCognitiveLoopInput
 
 # This raises ValidationError immediately and never reaches the API
 RunCognitiveLoopInput(task="", max_cycles=100)  # max_cycles must be <= 20

@@ -6,7 +6,7 @@ OpenClaw can discover actions dynamically, understand cost/latency/risk,
 and chain actions autonomously.
 
 Usage:
-    from integrations.openclaw.plugin import MetaReasoningPlugin
+    from meta_reasoning.integrations.openclaw.plugin import MetaReasoningPlugin
     plugin = MetaReasoningPlugin()
     plugin.discover()          # What can I do?
     plugin.inspect("analyze_metrics")  # What happens if this fails?
@@ -16,22 +16,42 @@ Usage:
 from __future__ import annotations
 
 import json
-import os
-import sys
-from pathlib import Path
-from typing import Any
+from importlib.resources import files
+from typing import Any, TypedDict
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import TOOLS
+from ..core import TOOLS
+
+
+class _Capability(TypedDict):
+    id: str
+    name: str
+    description: str
+    category: str
+    cost: str
+    latency: str
+    risk: str
+    side_effects: list[str]
+    idempotent: bool
+    input: dict[str, Any]
+    output: dict[str, Any]
+    failure_modes: list[dict[str, Any]]
+
+
+class _Manifest(TypedDict):
+    plugin: str
+    version: str
+    capabilities: list[_Capability]
 
 
 class MetaReasoningPlugin:
     """OpenClaw-native plugin. Declarative, introspectable, chainable."""
 
     def __init__(self) -> None:
-        cap_path = Path(__file__).parent / "capabilities.json"
-        self._manifest = json.loads(cap_path.read_text())
-        self._capabilities = {c["id"]: c for c in self._manifest["capabilities"]}
+        cap_path = files(__package__).joinpath("capabilities.json")
+        self._manifest: _Manifest = json.loads(cap_path.read_text(encoding="utf-8"))
+        self._capabilities: dict[str, _Capability] = {
+            c["id"]: c for c in self._manifest["capabilities"]
+        }
 
     @property
     def name(self) -> str:

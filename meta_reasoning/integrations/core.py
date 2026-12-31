@@ -8,6 +8,7 @@ All integrations (Claude, OpenClaw, Codex) call into this layer.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from meta_reasoning import (
@@ -38,7 +39,7 @@ from meta_reasoning.substrate import LLMBackend
 
 class _PassthroughBackend:
     """Backend that wraps a pre-existing LLM callable."""
-    def __init__(self, llm_fn):
+    def __init__(self, llm_fn: Callable[[list[dict[str, str]]], dict[str, Any]]) -> None:
         self._fn = llm_fn
 
     def generate(self, messages: list[dict[str, str]]) -> dict[str, Any]:
@@ -339,7 +340,9 @@ def tool_run_runtime(
 # Enumeration: all available tools
 # ---------------------------------------------------------------------------
 
-TOOLS = {
+ToolFn = Callable[..., dict[str, Any]]
+
+TOOLS: dict[str, ToolFn] = {
     "run_cognitive_loop": tool_run_cognitive_loop,
     "analyze_metrics": tool_analyze_metrics,
     "assess_hallucination": tool_assess_hallucination,

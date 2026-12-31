@@ -31,7 +31,7 @@ The model doesn't think. It executes. The thinking happens in the architecture a
 |:---:|:---:|:---:|
 | 🟠 **Claude Code** | 🦞 **OpenClaw** | 🤖 **Codex** |
 | Native tool definitions with strict JSON schemas. Claude plans multi-step cognitive executions autonomously. | Declarative plugin with capability discovery, cost/risk metadata, and autonomous chaining. | Typed Pydantic API. Codex generates correct calls by reading the type contracts. |
-| [`integrations/claude/`](integrations/claude/) | [`integrations/openclaw/`](integrations/openclaw/) | [`integrations/codex/`](integrations/codex/) |
+| [`meta_reasoning/integrations/claude/`](meta_reasoning/integrations/claude/) | [`meta_reasoning/integrations/openclaw/`](meta_reasoning/integrations/openclaw/) | [`meta_reasoning/integrations/codex/`](meta_reasoning/integrations/codex/) |
 
 ## Installation
 

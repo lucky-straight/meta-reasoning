@@ -1,7 +1,11 @@
 """Failure handling example: invalid inputs, error recovery."""
 from pydantic import ValidationError
 
-from integrations.codex.api import AnalyzeMetricsInput, MetaReasoningAPI, QueryFailuresInput
+from meta_reasoning.integrations.codex.api import (
+    AnalyzeMetricsInput,
+    MetaReasoningAPI,
+    QueryFailuresInput,
+)
 
 api = MetaReasoningAPI()
 
@@ -13,7 +17,7 @@ except ValidationError as e:
 
 # 2. Runtime error: invalid move name
 try:
-    result = api.analyze_metrics(AnalyzeMetricsInput(moves=["not_a_real_move"]))
+    api.analyze_metrics(AnalyzeMetricsInput(moves=["not_a_real_move"]))
 except ValueError as e:
     print(f"\nRuntime ValueError: {e}")
 

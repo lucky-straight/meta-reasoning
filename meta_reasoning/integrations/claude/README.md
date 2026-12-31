@@ -13,7 +13,7 @@ No additional dependencies. The integration is pure Python.
 ## Files
 
 ```
-integrations/claude/
+meta_reasoning/integrations/claude/
 ├── tools.py          # Tool definitions + execution dispatcher
 ├── schemas/
 │   └── tools.json    # Standalone JSON schemas (portable)
@@ -23,7 +23,7 @@ integrations/claude/
 ## Minimal Example
 
 ```python
-from integrations.claude.tools import CLAUDE_TOOLS, execute_tool
+from meta_reasoning.integrations.claude.tools import CLAUDE_TOOLS, execute_tool
 
 # 1. Pass CLAUDE_TOOLS to Claude as tool definitions
 #    (each entry has name, description, input_schema)

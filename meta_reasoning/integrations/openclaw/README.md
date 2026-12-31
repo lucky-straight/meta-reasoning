@@ -11,7 +11,7 @@ pip install meta-reasoning
 ## Files
 
 ```
-integrations/openclaw/
+meta_reasoning/integrations/openclaw/
 ├── plugin.py           # Plugin class with discover/inspect/execute
 ├── capabilities.json   # Declarative capability manifest
 └── README.md
@@ -20,7 +20,7 @@ integrations/openclaw/
 ## Discovery
 
 ```python
-from integrations.openclaw.plugin import MetaReasoningPlugin
+from meta_reasoning.integrations.openclaw.plugin import MetaReasoningPlugin
 
 plugin = MetaReasoningPlugin()
 
